@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:uuid/uuid.dart';
 import '../../config/constants.dart';
 import '../../models/order.dart';
 import '../../providers/auth_provider.dart';

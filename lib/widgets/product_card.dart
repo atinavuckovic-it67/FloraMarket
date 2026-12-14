@@ -7,6 +7,7 @@ import '../providers/auth_provider.dart';
 import '../providers/cart_provider.dart';
 import '../providers/wishlist_provider.dart';
 import '../screens/auth/login_screen.dart';
+import '../screens/cart/cart_screen.dart';
 import '../screens/product/product_details_screen.dart';
 
 class ProductCard extends StatelessWidget {
@@ -137,7 +138,10 @@ class ProductCard extends StatelessWidget {
                                     label: 'POGLEDAJ',
                                     textColor: Colors.amberAccent,
                                     onPressed: () {
-                                      // Switch or push to cart
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(builder: (ctx) => const CartScreen()),
+                                      );
                                     },
                                   ),
                                 ),

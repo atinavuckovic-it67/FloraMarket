@@ -8,6 +8,7 @@ import '../../providers/cart_provider.dart';
 import '../../providers/shop_provider.dart';
 import '../../providers/wishlist_provider.dart';
 import '../auth/login_screen.dart';
+import '../cart/cart_screen.dart';
 import '../../widgets/custom_button.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
@@ -172,7 +173,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           style: TextStyle(
                             fontSize: 13.5,
                             height: 1.45,
-                            color: isDark ? Colors.white90 : const Color(0xFF2E5936),
+                            color: isDark ? Colors.white.withOpacity(0.9) : const Color(0xFF2E5936),
                           ),
                         ),
                       ],
@@ -276,7 +277,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             action: SnackBarAction(
                               label: 'KORPA',
                               textColor: Colors.white,
-                              onPressed: () => Navigator.pop(context),
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (ctx) => const CartScreen()),
+                                );
+                              },
                             ),
                           ),
                         );

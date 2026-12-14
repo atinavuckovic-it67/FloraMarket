@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'config/constants.dart';
+import 'config/routes.dart';
 import 'config/theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/cart_provider.dart';
@@ -9,14 +10,14 @@ import 'providers/product_provider.dart';
 import 'providers/shop_provider.dart';
 import 'providers/theme_provider.dart';
 import 'providers/wishlist_provider.dart';
-import 'screens/splash_screen.dart';
+import 'services/backend_interfaces.dart';
 import 'services/firestore_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize simulated/persisted Firestore Database
-  final firestoreService = FirestoreService();
+  // Initialize DataRepository (simulated Firestore in KT2, swappable to live Firebase in KT3)
+  final DataRepository firestoreService = FirestoreService();
   await firestoreService.init();
 
   runApp(
@@ -25,7 +26,7 @@ void main() async {
 }
 
 class FloraMarketApp extends StatelessWidget {
-  final FirestoreService firestoreService;
+  final DataRepository firestoreService;
 
   const FloraMarketApp({
     super.key,
@@ -66,7 +67,8 @@ class FloraMarketApp extends StatelessWidget {
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: themeProvider.themeMode,
-            home: const SplashScreen(),
+            initialRoute: AppRoutes.splash,
+            routes: AppRoutes.routes,
           );
         },
       ),

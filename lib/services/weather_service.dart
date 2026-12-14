@@ -2,12 +2,14 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/constants.dart';
 import '../models/weather_data.dart';
+import 'backend_interfaces.dart';
 
-class WeatherService {
+class WeatherService implements WeatherRepository {
   final http.Client _client;
 
   WeatherService({http.Client? client}) : _client = client ?? http.Client();
 
+  @override
   Future<WeatherData> fetchWeather({String city = AppConstants.defaultCity}) async {
     final apiKey = AppConstants.openWeatherApiKey;
 

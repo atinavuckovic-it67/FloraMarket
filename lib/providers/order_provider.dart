@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import '../models/order.dart';
+import '../services/backend_interfaces.dart';
 import '../services/firestore_service.dart';
 
 class OrderProvider with ChangeNotifier {
-  final FirestoreService _firestoreService;
+  final DataRepository _firestoreService;
 
   List<OrderModel> _allOrders = [];
   bool _isLoading = false;
 
-  OrderProvider({FirestoreService? firestoreService})
+  OrderProvider({DataRepository? firestoreService})
       : _firestoreService = firestoreService ?? FirestoreService() {
     loadOrders();
   }

@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import '../models/florist.dart';
+import '../services/backend_interfaces.dart';
 import '../services/firestore_service.dart';
 
 class ShopProvider with ChangeNotifier {
-  final FirestoreService _firestoreService;
+  final DataRepository _firestoreService;
 
   List<Florist> _florists = [];
   bool _isLoading = false;
   String _searchQuery = '';
 
-  ShopProvider({FirestoreService? firestoreService})
+  ShopProvider({DataRepository? firestoreService})
       : _firestoreService = firestoreService ?? FirestoreService() {
     loadFlorists();
   }

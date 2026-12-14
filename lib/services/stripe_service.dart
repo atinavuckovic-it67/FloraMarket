@@ -1,25 +1,15 @@
 import 'dart:async';
 import 'package:uuid/uuid.dart';
+import 'backend_interfaces.dart';
 
-class StripePaymentResult {
-  final bool isSuccess;
-  final String? paymentIntentId;
-  final String? errorMessage;
-  final DateTime timestamp;
+export 'backend_interfaces.dart' show StripePaymentResult, PaymentGateway;
 
-  StripePaymentResult({
-    required this.isSuccess,
-    this.paymentIntentId,
-    this.errorMessage,
-    required this.timestamp,
-  });
-}
-
-class StripeService {
+class StripeService implements PaymentGateway {
   final Uuid _uuid = const Uuid();
 
   /// Simulates / processes Stripe PaymentIntent checkout
   /// In live mode with backend, this initiates a client-secret call to Stripe API.
+  @override
   Future<StripePaymentResult> processPayment({
     required double amount,
     required String currency,

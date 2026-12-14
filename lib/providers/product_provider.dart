@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import '../services/backend_interfaces.dart';
 import '../services/firestore_service.dart';
 
 class ProductProvider with ChangeNotifier {
-  final FirestoreService _firestoreService;
+  final DataRepository _firestoreService;
 
   List<Product> _products = [];
   bool _isLoading = false;
   String _selectedCategory = 'Sve';
   String _searchQuery = '';
 
-  ProductProvider({FirestoreService? firestoreService})
+  ProductProvider({DataRepository? firestoreService})
       : _firestoreService = firestoreService ?? FirestoreService() {
     loadProducts();
   }

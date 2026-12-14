@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import '../models/user_profile.dart';
+import '../services/backend_interfaces.dart';
 import '../services/firestore_service.dart';
 
 class AuthProvider with ChangeNotifier {
-  final FirestoreService _firestoreService;
+  final DataRepository _firestoreService;
 
   UserProfile? _currentUser;
   bool _isLoading = false;
   String? _errorMessage;
 
-  AuthProvider({FirestoreService? firestoreService})
+  AuthProvider({DataRepository? firestoreService})
       : _firestoreService = firestoreService ?? FirestoreService() {
     _currentUser = UserProfile.guest();
   }

@@ -4,8 +4,9 @@ import '../models/florist.dart';
 import '../models/product.dart';
 import '../models/order.dart';
 import '../models/user_profile.dart';
+import 'backend_interfaces.dart';
 
-class FirestoreService {
+class FirestoreService implements DataRepository {
   static const String _keyFlorists = 'firestore_col_florists';
   static const String _keyProducts = 'firestore_col_products';
   static const String _keyOrders = 'firestore_col_orders';
@@ -18,6 +19,7 @@ class FirestoreService {
   List<OrderModel> _orders = [];
   Map<String, UserProfile> _users = {};
 
+  @override
   Future<void> init() async {
     if (_isInitialized) return;
     final prefs = await SharedPreferences.getInstance();
@@ -65,11 +67,13 @@ class FirestoreService {
   }
 
   // --- Florists CRUD ---
+  @override
   Future<List<Florist>> getFlorists() async {
     await init();
     return List.unmodifiable(_florists);
   }
 
+  @override
   Future<Florist?> getFloristById(String id) async {
     await init();
     try {
@@ -79,12 +83,14 @@ class FirestoreService {
     }
   }
 
+  @override
   Future<void> addFlorist(Florist florist) async {
     await init();
     _florists.add(florist);
     await _saveFlorists();
   }
 
+  @override
   Future<void> deleteFlorist(String shopId) async {
     await init();
     _florists.removeWhere((f) => f.shopId == shopId);
@@ -95,16 +101,19 @@ class FirestoreService {
   }
 
   // --- Products CRUD ---
+  @override
   Future<List<Product>> getProducts() async {
     await init();
     return List.unmodifiable(_products);
   }
 
+  @override
   Future<List<Product>> getProductsByShop(String shopId) async {
     await init();
     return _products.where((p) => p.shopId == shopId).toList();
   }
 
+  @override
   Future<Product?> getProductById(String id) async {
     await init();
     try {
@@ -114,12 +123,14 @@ class FirestoreService {
     }
   }
 
+  @override
   Future<void> addProduct(Product product) async {
     await init();
     _products.add(product);
     await _saveProducts();
   }
 
+  @override
   Future<void> updateProduct(Product product) async {
     await init();
     final index = _products.indexWhere((p) => p.id == product.id);
@@ -129,6 +140,7 @@ class FirestoreService {
     }
   }
 
+  @override
   Future<void> deleteProduct(String id) async {
     await init();
     _products.removeWhere((p) => p.id == id);
@@ -136,22 +148,26 @@ class FirestoreService {
   }
 
   // --- Orders CRUD ---
+  @override
   Future<List<OrderModel>> getAllOrders() async {
     await init();
     return List.unmodifiable(_orders);
   }
 
+  @override
   Future<List<OrderModel>> getOrdersByUser(String userId) async {
     await init();
     return _orders.where((o) => o.userId == userId).toList();
   }
 
+  @override
   Future<void> createOrder(OrderModel order) async {
     await init();
     _orders.insert(0, order);
     await _saveOrders();
   }
 
+  @override
   Future<void> updateOrderStatus(String orderId, String newStatus) async {
     await init();
     final index = _orders.indexWhere((o) => o.orderId == orderId);
@@ -162,11 +178,13 @@ class FirestoreService {
   }
 
   // --- Users ---
+  @override
   Future<UserProfile?> getUserProfile(String userId) async {
     await init();
     return _users[userId];
   }
 
+  @override
   Future<void> saveUserProfile(UserProfile user) async {
     await init();
     _users[user.userId] = user;
